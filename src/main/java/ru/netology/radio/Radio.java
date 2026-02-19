@@ -4,16 +4,34 @@ package ru.netology.radio;
 public class Radio {
 
     // Номер текущей радиостанции
-    // Радиостанции работают в диапазоне от 0 до 9
+    // Радиостанции работают в диапазоне от 0 до (количество станций - 1)
     private int currentStation;
 
     // Текущий уровень громкости
     // Громкость работает в диапазоне от 0 до 100
     private int currentVolume;
 
+    // Количество радиостанций
+    // По умолчанию может задаваться через конструктор
+    private int stationsCount;
+
+
+    // Конструктор по умолчанию
+    // Если количество станций не задано, устанавливаем 10
+    public Radio() {
+        this.stationsCount = 10;
+    }
+
+    // Конструктор с параметром
+    // Позволяет задать количество станций при создании объекта
+    public Radio(int stationsCount) {
+        this.stationsCount = stationsCount;
+    }
+
+
     // Метод переключения на следующую станцию
     public void next() {
-        if (currentStation < 9) {
+        if (currentStation < stationsCount - 1) {
             currentStation = currentStation + 1;
         } else {
             currentStation = 0;
@@ -25,22 +43,25 @@ public class Radio {
         if (currentStation > 0) {
             currentStation = currentStation - 1;
         } else {
-            currentStation = 9;
+            currentStation = stationsCount - 1;
+
         }
     }
 
 
-    // Метод установки радиостанции вручную
+      // Метод установки радиостанции вручную
     public void setCurrentStation(int newStation) {
 
-        // Проверяем, входит ли станция в диапазон 0–9
-        if (newStation >= 0 && newStation <= 9) {
+        // Проверяем, входит ли станция в допустимый диапазон
+        // от 0 до (количество станций - 1)
+
+        if (newStation >= 0 && newStation < stationsCount) {
             currentStation = newStation;
         }
 
     }
 
-    // Метод установки громкости вручную
+      // Метод установки громкости вручную
     public void setCurrentVolume(int newVolume) {
 
         // Проверяем, входит ли громкость в диапазон 0–100

@@ -94,5 +94,32 @@ public class RadioTest {
         // Проверяем, что громкость осталась 100
         assertEquals(100, radio.getCurrentVolume());
     }
+    // Проверяем создание радио с пользовательским количеством станций
+    @Test
+    public void shouldCreateRadioWithCustomStationsCount() {
+        // Создаём радио с 5 станциями
+        Radio radio = new Radio(5);
+
+        // Устанавливаем последнюю допустимую станцию
+        radio.setCurrentStation(4);
+
+        // Проверяем, что станция установилась корректно
+        assertEquals(4, radio.getCurrentStation());
+    }
+
+
+    // Проверяем, что нельзя установить станцию больше допустимого диапазона
+    @Test
+    public void shouldNotSetStationAboveStationsCount() {
+        // Создаём радио с 5 станциями
+        Radio radio = new Radio(5);
+
+        // Пытаемся установить станцию вне диапазона (больше 4)
+        radio.setCurrentStation(7);
+
+        // Проверяем, что станция не изменилась (осталась 0 по умолчанию)
+        assertEquals(0, radio.getCurrentStation());
+    }
+
 
 }
