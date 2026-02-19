@@ -1,7 +1,13 @@
 package ru.netology.radio;
 
-// Класс описывает модель радиоприёмника
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+
+
+@Getter
+@NoArgsConstructor
 public class Radio {
+
 
     // Номер текущей радиостанции
     // Радиостанции работают в диапазоне от 0 до (количество станций - 1)
@@ -13,14 +19,9 @@ public class Radio {
 
     // Количество радиостанций
     // По умолчанию может задаваться через конструктор
-    private int stationsCount;
+    private int stationsCount = 10;
 
 
-    // Конструктор по умолчанию
-    // Если количество станций не задано, устанавливаем 10
-    public Radio() {
-        this.stationsCount = 10;
-    }
 
     // Конструктор с параметром
     // Позволяет задать количество станций при создании объекта
@@ -84,14 +85,4 @@ public class Radio {
             currentVolume = currentVolume - 1;
         }
     }
-    // Метод получения текущей станции
-    public int getCurrentStation() {
-        return currentStation;
-    }
-
-    // Метод получения текущей громкости
-    public int getCurrentVolume() {
-        return currentVolume;
-    }
-
 }
